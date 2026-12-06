@@ -104,7 +104,7 @@ module usb_tx_phy (
                         // 8'h80 = 0000_0001, sent bit 0 first, so seven 0s
                         // then a 1. The byte on tx_data is taken after SYNC.
                         state     <= S_DATA;
-                        shreg     <= 8'h80;
+                        shreg     <= 8'h80; //SYNC pattern
                         bit_cnt   <= 3'd0;
                         ones_cnt  <= 3'd0;
                         last_done <= 1'b0;
@@ -150,12 +150,12 @@ module usb_tx_phy (
                                 // Last bit of this byte is going out now.
                                 // Take the next byte, or note that we are done.
                                 bit_cnt <= 3'd0;
-                                if (tx_valid) begin
+                                if (tx_valid) begin //get next byte, packet not over
                                     shreg    <= tx_data;
                                     tx_ready <= 1'b1;
                                 end
                                 else begin
-                                    last_done <= 1'b1;
+                                    last_done <= 1'b1; //packet over
                                 end
                             end
                             else begin
